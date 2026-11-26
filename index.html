@@ -1,23 +1,47 @@
-
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A.B · Tech Lead Data & Analytics · 10+ Years Experience</title>
+<title>A.B · Tech Lead Data – Analytics &amp; AI</title>
+<meta name="description" content="Tech Lead Data – Analytics &amp; AI. 10+ years building governed data platforms on Microsoft Fabric, Power BI and Azure, with agentic AI in production.">
+<meta property="og:title" content="A.B · Tech Lead Data – Analytics &amp; AI">
+<meta property="og:description" content="Microsoft Fabric · Power BI · Azure · Agentic AI in production. 10+ years of experience.">
+<meta property="og:image" content="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/main/20221026_225222.jpg">
+<script>
+  /* Apply saved theme + language before first paint (no flash) */
+  (function () {
+    var d = document.documentElement;
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light') d.classList.remove('dark');
+      else if (t === 'dark') d.classList.add('dark');
+      var p = new URLSearchParams(location.search).get('lang');
+      var l = (p === 'fr' || p === 'en') ? p : localStorage.getItem('lang');
+      if (!l) l = (navigator.language || '').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
+      d.lang = l;
+    } catch (e) {}
+  })();
+</script>
 <style>
   :root{
     --paper:#FBFBFD; --ink:#111318; --muted:#5b6270; --line:#e6e7eb;
-    --accent:#0FB5AE; --accent-soft:#DFF7F5; --accent2:#111318;
+    --accent:#0FB5AE; --accent-ink:#0A7F7A; --accent-soft:#DFF7F5;
     --card:#ffffff; --shadow:0 4px 20px rgba(20,20,30,.06);
     --radius:14px;
   }
   html.dark{
     --paper:#0B0D12; --ink:#F3F4F6; --muted:#9AA1AE; --line:#22242C;
-    --accent:#2DD4CF; --accent-soft:#0F2C2B; --card:#14161C;
+    --accent:#2DD4CF; --accent-ink:#2DD4CF; --accent-soft:#0F2C2B; --card:#14161C;
     --shadow:0 4px 24px rgba(0,0,0,.4);
   }
+
+  /* ---------- Language switching ---------- */
+  html[lang="en"] [data-l="fr"],
+  html[lang="fr"] [data-l="en"]{display:none !important;}
+
   *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
   body{margin:0;background:var(--paper);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     line-height:1.6; transition:background .2s,color .2s;}
@@ -25,7 +49,10 @@
   .container{max-width:1080px;margin:0 auto;padding:0 24px;}
   a{color:inherit;text-decoration:none;}
   h1,h2,h3,h4{margin:0;line-height:1.15;}
-  ul{margin:0;padding:0;list-style:none;}
+  ul,ol{margin:0;padding:0;list-style:none;}
+  section[id]{scroll-margin-top:64px;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;}
+  .hl{color:var(--ink);font-weight:700;}
 
   /* ---------- Scroll reveal ---------- */
   [data-reveal]{
@@ -34,101 +61,115 @@
     transition:opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1);
     transition-delay:var(--reveal-delay, 0ms);
   }
-  [data-reveal].is-visible{
-    opacity:1;
-    transform:translateY(0);
-  }
+  [data-reveal].is-visible{opacity:1;transform:translateY(0);}
   @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
     [data-reveal]{opacity:1;transform:none;transition:none;}
   }
 
-  /* Header */
+  /* ---------- Header ---------- */
   header{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--paper) 85%, transparent);
     backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
-  nav{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent);
+    transform-origin:0 50%;transform:scaleX(0);}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px;}
   .brand{display:flex;align-items:center;gap:10px;font-weight:700;}
   .brand span.logo{width:34px;height:34px;border-radius:9px;background:var(--accent);
     color:#08201f;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;}
-  .nav-links{display:flex;gap:6px;}
-  .nav-links a{padding:8px 12px;border-radius:8px;font-size:14px;color:var(--muted);}
-  .nav-links a:hover{color:var(--ink);background:var(--accent-soft);}
-  .header-actions{display:flex;align-items:center;gap:10px;}
+  .nav-links{display:flex;gap:4px;}
+  .nav-links a{padding:8px 11px;border-radius:8px;font-size:14px;color:var(--muted);transition:color .2s,background .2s;}
+  .nav-links a:hover,.nav-links a.active{color:var(--ink);background:var(--accent-soft);}
+  .header-actions{display:flex;align-items:center;gap:8px;}
   .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:10px;
-    font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;}
+    font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;transition:filter .2s,border-color .2s,color .2s;}
   .btn-primary{background:var(--accent);color:#08201f;}
   .btn-primary:hover{filter:brightness(1.08);}
   .btn-ghost{border-color:var(--line);color:var(--ink);background:transparent;}
-  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
-  #theme-toggle{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent-ink);}
+  .icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);
     background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink);}
+  .icon-btn:hover{border-color:var(--accent);}
+  .icon-btn svg{width:18px;height:18px;}
+  html.dark .icon-sun{display:block;} html.dark .icon-moon{display:none;}
+  .icon-sun{display:none;} .icon-moon{display:block;}
 
-  /* Sections */
+  .lang-toggle{display:inline-flex;align-items:center;height:40px;padding:4px;gap:2px;border-radius:10px;
+    border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--muted);
+    font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;}
+  .lang-toggle:hover{border-color:var(--accent);}
+  .lang-toggle .opt{padding:8px 8px;border-radius:7px;transition:background .2s,color .2s;}
+  html[lang="en"] .lang-toggle .opt[data-opt="en"],
+  html[lang="fr"] .lang-toggle .opt[data-opt="fr"]{background:var(--accent);color:#08201f;}
+
+  /* ---------- Sections ---------- */
   section{border-top:1px solid var(--line);padding:64px 0;}
   section:first-of-type{border-top:none;}
   .eyebrow{font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.18em;
-    font-size:16px;color:var(--accent);font-weight:600;margin:0 0 10px;}
+    font-size:14px;color:var(--accent-ink);font-weight:600;margin:0 0 10px;}
   .section-title{font-size:32px;font-weight:800;letter-spacing:-0.02em;}
-  .lead{color:var(--muted);font-size:17px;}
+  .lead{color:var(--muted);font-size:17px;max-width:820px;}
 
-  /* Hero */
-  .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding:80px 0;}
-  .hero h1{font-size:42px;font-weight:800;letter-spacing:-0.02em;margin-top:14px;}
+  /* ---------- Hero ---------- */
+  .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;padding:80px 24px;}
+  .hero h1{font-size:46px;font-weight:800;letter-spacing:-0.025em;margin-top:14px;}
+  .hero h1 .accent{color:var(--accent-ink);}
   .hero p.tagline{margin-top:18px;color:var(--muted);font-size:17px;max-width:600px;}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;}
+  .chips{display:flex;flex-wrap:wrap;margin-top:20px;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;}
   .avatar-card{aspect-ratio:4/5;border-radius:20px;border:1px solid var(--line);
     background:linear-gradient(135deg,var(--accent-soft),var(--card));
-    display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;color:var(--accent);
-    box-shadow:var(--shadow);overflow: hidden;      /* clips image to the rounded corners */
-    position: relative;    /* keeps stacking context clean */}
-    .avatar-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;     /* fills the 4:5 box, crops edges if needed */
-    display: block;        /* removes phantom bottom spacing */
-    }
-  /* Stats */
+    box-shadow:var(--shadow);overflow:hidden;position:relative;}
+  .avatar-card img{width:100%;height:100%;object-fit:cover;display:block;}
+  .avatar-badge{position:absolute;left:14px;bottom:14px;right:14px;display:flex;align-items:center;gap:10px;
+    padding:10px 14px;border-radius:12px;background:color-mix(in srgb, var(--card) 88%, transparent);
+    backdrop-filter:blur(8px);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink);}
+  .avatar-badge .pulse{width:9px;height:9px;border-radius:50%;background:var(--accent);flex-shrink:0;
+    box-shadow:0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent);animation:pulse 2s infinite;}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px transparent;}100%{box-shadow:0 0 0 0 transparent;}}
+  @media (prefers-reduced-motion: reduce){.avatar-badge .pulse{animation:none;}}
+
+  /* ---------- Stats ---------- */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;}
-  .stat-num{font-size:34px;font-weight:800;color:var(--accent);}
+  .stat-num{font-size:36px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;}
   .stat-label{margin-top:6px;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);}
 
-  /* Cards */
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);}
+  /* ---------- Cards ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);}
   .card-hover{transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;}
   .card-hover:hover{transform:translateY(-4px);border-color:var(--accent);}
   .tag{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--accent-soft);
-    color:var(--accent);font-size:12px;font-weight:600;margin:0 6px 6px 0;}
+    color:var(--accent-ink);font-size:12px;font-weight:600;margin:0 6px 6px 0;}
 
-  /* Core expertise */
+  /* ---------- Core expertise ---------- */
   .expertise-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px;}
-  .expertise-item{display:flex;gap:12px;padding:16px;align-items:flex-start;}
-  .expertise-item .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:8px;flex-shrink:0;}
+  .expertise-item{display:flex;gap:14px;padding:16px 18px;align-items:baseline;}
+  .expertise-item .num{font-family:ui-monospace,monospace;font-size:12px;font-weight:700;color:var(--accent-ink);flex-shrink:0;}
   .expertise-item p{margin:0;font-size:14.5px;font-weight:600;}
 
-  /* Skills */
-  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px;}
+  /* ---------- Skills ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px;}
   .skill-card{padding:20px;}
-  .skill-card h3{font-size:15px;margin-bottom:10px;}
+  .skill-card h3{font-size:15px;margin-bottom:12px;}
   .skill-card ul{display:flex;flex-wrap:wrap;}
 
-  /* Experience */
-  .exp-card{padding:28px;margin-bottom:24px;position:relative;overflow:hidden;}
+  /* ---------- Experience ---------- */
+  .exp-card{padding:28px;margin-top:24px;position:relative;overflow:hidden;}
   .exp-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;
     background:linear-gradient(90deg,var(--accent),transparent);}
-  .exp-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
-  .exp-date{font-family:ui-monospace,monospace;font-size:12px;color:var(--accent);font-weight:600;}
+  .exp-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;}
+  .exp-date{font-family:ui-monospace,monospace;font-size:12px;color:var(--accent-ink);font-weight:600;}
   .exp-title{font-size:20px;font-weight:700;margin-top:6px;}
   .exp-company{font-family:ui-monospace,monospace;font-size:12px;text-transform:uppercase;
     letter-spacing:.08em;color:var(--muted);margin-top:6px;}
-  .exp-intro{color:var(--muted);font-size:14.5px;margin-top:14px;}
-  .exp-project{margin-top:18px;}
-  .exp-project h4{font-size:15px;font-weight:700;margin-bottom:6px;}
-  .exp-project p{color:var(--muted);font-size:14px;margin:6px 0 10px;}
-  .exp-project ul{margin-left:0;}
-  .exp-project li{display:flex;gap:8px;font-size:14px;color:var(--muted);margin-bottom:6px;}
+  .exp-intro{color:var(--muted);font-size:14.5px;margin:14px 0 0;max-width:860px;}
+  .exp-projects{display:grid;grid-template-columns:repeat(2,1fr);gap:0 36px;}
+  .exp-project{margin-top:20px;}
+  .exp-project h4{font-size:15px;font-weight:700;margin-bottom:10px;}
+  .exp-project li{display:flex;gap:8px;font-size:14px;color:var(--muted);margin-bottom:8px;}
   .exp-project li::before{content:"✓";color:var(--accent);font-weight:700;flex-shrink:0;}
+  .exp-tags{margin-top:16px;}
 
-  /* Certifications */
+  /* ---------- Certifications ---------- */
   .cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px;}
   .cert-item{display:flex;gap:12px;padding:14px;align-items:flex-start;}
   .cert-item .icon{width:32px;height:32px;border-radius:8px;background:var(--accent-soft);
@@ -137,56 +178,71 @@
   .cert-item .date{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);}
   .cert-item.new{border-color:var(--accent);}
   .cert-item.new .icon{background:var(--accent);color:#08201f;}
+  .badge-new{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--accent);
+    color:#08201f;font-family:ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;vertical-align:2px;}
 
-  /* Timeline */
-  ol.timeline{position:relative;border-left:2px solid var(--line);margin-top:24px;padding-left:28px;}
+  /* ---------- Timeline ---------- */
+  ol.timeline{position:relative;border-left:2px solid var(--line);margin-top:24px;margin-left:7px;padding-left:28px;}
   ol.timeline li{position:relative;padding-bottom:28px;}
-  ol.timeline li::before{content:"";position:absolute;left:-35px;top:4px;width:14px;height:14px;
+  ol.timeline li::before{content:"";position:absolute;left:-37px;top:4px;width:14px;height:14px;
     border-radius:50%;background:var(--card);border:3px solid var(--accent);}
+  ol.timeline li.edu::before{border-style:dashed;}
   .tl-date{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);}
   .tl-title{font-weight:700;margin-top:4px;}
-  .tl-company{color:var(--accent);font-size:13px;font-weight:600;}
+  .tl-company{color:var(--accent-ink);font-size:13px;font-weight:600;}
 
-  /* Contact */
+  /* ---------- Contact ---------- */
   .contact-card{padding:40px;text-align:center;}
+  .contact-card .lead{margin:12px auto;}
   .contact-links{display:flex;justify-content:center;gap:16px;margin-top:24px;flex-wrap:wrap;}
   .contact-item{display:flex;align-items:center;gap:10px;padding:12px 18px;}
 
   footer{padding:32px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);}
 
-  @media(max-width:820px){
-    .hero{grid-template-columns:1fr;}
-    .stats{grid-template-columns:repeat(2,1fr);}
-    .skills-grid{grid-template-columns:1fr;}
-    .cert-grid{grid-template-columns:1fr;}
-    .expertise-grid{grid-template-columns:1fr;}
-    .nav-links{display:none;}
-    .hero h1{font-size:30px;}
-  }
-
-
-  /* Logo strip */
+  /* ---------- Logo strip ---------- */
   .logos-section{padding:48px 0;}
   .logos-eyebrow{text-align:center;font-family:ui-monospace,monospace;font-size:11px;
-    text-transform:uppercase;letter-spacing:.2em;color:var(--muted);}
-  .logos-eyebrow.small{margin-top:18px;font-size:10px;letter-spacing:.25em;}
-  .logos-list{margin-top:14px;display:flex;flex-wrap:balance;align-items:center;
-    justify-content:center;gap:10px;}
+    text-transform:uppercase;letter-spacing:.2em;color:var(--muted);margin:0;}
+  .logos-eyebrow.small{margin-top:8px;font-size:10px;letter-spacing:.25em;}
+  .logos-list{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;}
   .logo-tile{display:flex;height:56px;width:150px;align-items:center;justify-content:center;
     border-radius:12px;border:1px solid var(--line);background:#ffffff;padding:0 16px;
     opacity:.8;transition:transform .25s ease, opacity .25s ease, border-color .25s ease, box-shadow .25s ease;}
   .logo-tile:hover{transform:translateY(-3px);opacity:1;border-color:var(--accent);box-shadow:var(--shadow);}
-  .logo-tile img{max-height:100%;max-width:100%;object-fit:cover;}
-  .logo-tile span.logo-text{font-weight:700;font-size:14px;color:var(--ink);letter-spacing:-0.01em;}
+  .logo-tile img{max-height:100%;max-width:100%;object-fit:contain;}
 
-  
   .exp-logo{display:flex;height:40px;width:110px;align-items:center;justify-content:center;
     border-radius:10px;border:1px solid var(--line);background:#ffffff;padding:0 12px;
     flex-shrink:0;transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;}
   .exp-logo:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow);}
-  .exp-logo img{max-height:100%;;max-width:100%;object-fit:contain;}
-  .exp-logo span.logo-text{font-weight:700;font-size:13px;color:var(--ink);letter-spacing:-0.01em;}
+  .exp-logo img{max-height:100%;max-width:100%;object-fit:contain;}
 
+  /* ---------- Responsive ---------- */
+  @media(max-width:960px){
+    .nav-links{display:none;}
+  }
+  @media(max-width:820px){
+    .hero{grid-template-columns:1fr;padding:48px 24px;}
+    .avatar-card{max-width:360px;}
+    .hero h1{font-size:32px;}
+    .stats{grid-template-columns:repeat(2,1fr);row-gap:32px;}
+    .skills-grid,.cert-grid,.expertise-grid,.exp-projects{grid-template-columns:1fr;}
+    .exp-card{padding:22px;}
+  }
+  @media(max-width:440px){
+    .brand span.name{display:none;}
+    .header-actions .btn{padding:10px 12px;}
+  }
+
+  /* ---------- Print ---------- */
+  @media print{
+    header,.hero-actions,.logos-section,.avatar-badge{display:none !important;}
+    [data-reveal]{opacity:1 !important;transform:none !important;}
+    .card{box-shadow:none;}
+    .exp-card,.skill-card,.cert-item{break-inside:avoid;}
+    section{padding:24px 0;}
+  }
 </style>
 </head>
 <body>
@@ -194,21 +250,28 @@
 <header>
   <div class="container">
     <nav>
-      <a href="#top" class="brand"><span class="logo">AB</span><span>A. B.</span></a>
+      <a href="#top" class="brand"><span class="logo">AB</span><span class="name">A. B.</span></a>
       <div class="nav-links">
-        <a href="#about">About</a>
+        <a href="#about"><span data-l="en">About</span><span data-l="fr">À propos</span></a>
         <a href="#expertise">Expertise</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
+        <a href="#experience"><span data-l="en">Experience</span><span data-l="fr">Expérience</span></a>
+        <a href="#skills"><span data-l="en">Skills</span><span data-l="fr">Compétences</span></a>
         <a href="#certifications">Certifications</a>
-        <a href="#timeline">Timeline</a>
+        <a href="#timeline"><span data-l="en">Timeline</span><span data-l="fr">Parcours</span></a>
       </div>
       <div class="header-actions">
         <a href="#contact" class="btn btn-primary">Contact</a>
-        <button id="theme-toggle" aria-label="Toggle dark mode">🌓</button>
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language / Changer de langue">
+          <span class="opt" data-opt="en">EN</span><span class="opt" data-opt="fr">FR</span>
+        </button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
       </div>
     </nav>
   </div>
+  <div class="progress" aria-hidden="true"></div>
 </header>
 
 <main>
@@ -216,193 +279,86 @@
   <section id="top">
     <div class="container hero">
       <div data-reveal>
-        <p class="eyebrow">Tech Lead Data &amp; Analytics</p>
-        <h1>10+ years leading enterprise analytics platforms through modernization, governance, and performance at scale.</h1>
-        <p class="tagline">Specialized in Microsoft Fabric, Power BI, cloud data platforms, semantic modeling, analytics performance engineering, data governance, and AI-ready data foundations - supporting Finance, Supply Chain, Marketing, Manufacturing, Sales, and HR at enterprise scale.</p>
+        <p class="eyebrow"><span data-l="en">Tech Lead Data – Analytics &amp; AI</span><span data-l="fr">Tech Lead Data – Analytique &amp; IA</span></p>
+        <h1 data-l="en">I build governed data platforms — <span class="accent">and put AI on top of them.</span></h1>
+        <h1 data-l="fr">Je conçois des plateformes data gouvernées — <span class="accent">et j’y déploie l’IA.</span></h1>
+        <p class="tagline" data-l="en">10+ years of experience. Currently leading a global Microsoft Fabric platform serving <span class="hl">30,000 business users</span> across 3+ regions. Agent-based workflows cut review time by <span class="hl">60%</span>; management queries went from minutes to <span class="hl">under 10 seconds</span>.</p>
+        <p class="tagline" data-l="fr">Plus de 10 ans d’expérience. Je pilote aujourd’hui une plateforme Microsoft Fabric mondiale au service de <span class="hl">30&nbsp;000 utilisateurs métier</span> dans plus de 3 régions. Des workflows à base d’agents ont réduit le temps de revue de <span class="hl">60&nbsp;%</span>&nbsp;; les requêtes de la direction sont passées de plusieurs minutes à <span class="hl">moins de 10 secondes</span>.</p>
+        <ul class="chips">
+          <li class="tag">Microsoft Fabric</li><li class="tag">Power BI</li><li class="tag">Azure</li>
+          <li class="tag"><span data-l="en">Agentic AI in production</span><span data-l="fr">IA agentique en production</span></li>
+        </ul>
         <div class="hero-actions">
-          <a href="mailto:aa.bensoula@gmail.com" class="btn btn-primary">✉ Contact me</a>
-          <a href="https://github.com/ABENSOULA/abensoula.github.io/blob/main/CV%20A-B%20Tech%20lead%20Data%20ENG%202026.pdf" class="btn btn-ghost">⬇ Download CV</a>
+          <a href="mailto:aa.bensoula@gmail.com" class="btn btn-primary">✉ <span data-l="en">Contact me</span><span data-l="fr">Me contacter</span></a>
+          <a href="https://github.com/ABENSOULA/abensoula.github.io/blob/main/CV%20A-B%20Tech%20lead%20Data%20ENG%202026.pdf" target="_blank" rel="noopener" class="btn btn-ghost">⬇ <span data-l="en">Download CV</span><span data-l="fr">Télécharger le CV (EN)</span></a>
         </div>
       </div>
       <div class="avatar-card" data-reveal style="--reveal-delay:120ms">
-  <img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/main/20221026_225222.jpg" alt="Avatar" /></div>
-    </div>
-  </section>
- <!-- COMPANIES -->
-  <section class="logos-section" aria-label="Companies I have worked with">
-    <div class="container" data-reveal>
-      <p class="logos-eyebrow">Several companies across consulting and enterprise environments</p>
-      <p class="logos-eyebrow small">Selected companies</p>
-      <ul class="logos-list">
-        <li>
-          <a href="https://www.cloudiasys.com" target="_blank" rel="noopener" title="Cloudiasys" aria-label="Cloudiasys website" class="logo-tile">
-             <img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/cloudiasys.png" alt="cloudiasys logo" loading="lazy">
-          </a>
-        </li>
-        <li>
-          <a href="https://www.loreal.com" target="_blank" rel="noopener" title="L'Oréal" aria-label="L'Oréal website" class="logo-tile">
-             <img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/loreal.png" alt="Loreal logo" loading="lazy">
-          </a>
-        </li>
-         <li>
-          <a href="https://www.ibm.com" target="_blank" rel="noopener" title="IBM" aria-label="IBM website" class="logo-tile">
-             <img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/ibm.png" alt="IBM logo" loading="lazy">
-          </a>
-        </li>
-         <li>
-          <a href="https://www.microsoft.com" target="_blank" rel="noopener" title="Microsoft" aria-label="Microsoft website" class="logo-tile">
-             <img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/microsoft.png" alt="Microsoft logo" loading="lazy">
-          </a>
-        </li>
-         <li>
-          <a href="https://www.sap.com" target="_blank" rel="noopener" title="SAP" aria-label="SAP website" class="logo-tile">
-             <img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/sap.png" alt="SAP logo" loading="lazy">
-          </a>
-        </li>
-        <li>
-          <a href="https://www.kia.com" target="_blank" rel="noopener" title="KIA" aria-label="KIA website" class="logo-tile">
-             <img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/kia.png" alt="KIA logo" loading="lazy">
-          </a>
-        </li>
-        <li>
-          <a href="https://www.hyundai.com" target="_blank" rel="noopener" title="Hyundai" aria-label="Hyundai website" class="logo-tile">
-             <img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/Hyundai.png" alt="Hyundai logo" loading="lazy">
-          </a>
-        </li>
-        <li>
-          <a href="https://www.renault.com" target="_blank" rel="noopener" title="Renault" aria-label="Renault website" class="logo-tile">
-            <img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/Renault.png" alt="Renault logo" loading="lazy">
-          </a>
-        </li>
-        <li>
-          <a href="https://www.sonelgaz.dz" target="_blank" rel="noopener" title="Sonelgaz" aria-label="Sonelgaz website" class="logo-tile">
-             <img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/sonelgaz.png" alt="Sonelgaz logo" loading="lazy">
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-  <!-- STATS -->
-  <section>
-    <div class="container">
-      <p class="eyebrow" style="text-align:center" data-reveal>Track record</p>
-      <div class="stats">
-        <div data-reveal style="--reveal-delay:0ms"><div class="stat-num" data-count="10" data-suffix="+">0</div><div class="stat-label">Years experience</div></div>
-        <div data-reveal style="--reveal-delay:80ms"><div class="stat-num" data-count="6">0</div><div class="stat-label">Major clients</div></div>
-        <div data-reveal style="--reveal-delay:160ms"><div class="stat-num" data-count="70" data-suffix="%">0</div><div class="stat-label">Peak perf. gain via DirectQuery optimization</div></div>
-        <div data-reveal style="--reveal-delay:240ms"><div class="stat-num" data-count="9">0</div><div class="stat-label">Microsoft &amp; industry certifications</div></div>
+        <img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/main/20221026_225222.jpg" alt="Portrait of A.B">
+        <div class="avatar-badge"><span class="pulse"></span><span data-l="en">Microsoft Certified Trainer · Paris</span><span data-l="fr">Microsoft Certified Trainer · Paris</span></div>
       </div>
     </div>
   </section>
 
- 
+  <!-- COMPANIES -->
+  <section class="logos-section" aria-label="Companies">
+    <div class="container" data-reveal>
+      <p class="logos-eyebrow"><span data-l="en">Several companies across consulting and enterprise environments</span><span data-l="fr">Plusieurs entreprises, entre conseil et grands comptes</span></p>
+      <p class="logos-eyebrow small"><span data-l="en">Selected companies</span><span data-l="fr">Sélection</span></p>
+      <ul class="logos-list">
+        <li><a href="https://www.cloudiasys.com" target="_blank" rel="noopener" title="Cloudiasys" class="logo-tile"><img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/cloudiasys.png" alt="Cloudiasys" loading="lazy"></a></li>
+        <li><a href="https://www.loreal.com" target="_blank" rel="noopener" title="L'Oréal" class="logo-tile"><img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/loreal.png" alt="L'Oréal" loading="lazy"></a></li>
+        <li><a href="https://www.ibm.com" target="_blank" rel="noopener" title="IBM" class="logo-tile"><img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/ibm.png" alt="IBM" loading="lazy"></a></li>
+        <li><a href="https://www.microsoft.com" target="_blank" rel="noopener" title="Microsoft" class="logo-tile"><img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/microsoft.png" alt="Microsoft" loading="lazy"></a></li>
+        <li><a href="https://www.sap.com" target="_blank" rel="noopener" title="SAP" class="logo-tile"><img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/sap.png" alt="SAP" loading="lazy"></a></li>
+        <li><a href="https://www.kia.com" target="_blank" rel="noopener" title="KIA" class="logo-tile"><img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/kia.png" alt="KIA" loading="lazy"></a></li>
+        <li><a href="https://www.hyundai.com" target="_blank" rel="noopener" title="Hyundai" class="logo-tile"><img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/Hyundai.png" alt="Hyundai" loading="lazy"></a></li>
+        <li><a href="https://www.renault.com" target="_blank" rel="noopener" title="Renault" class="logo-tile"><img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/Renault.png" alt="Renault" loading="lazy"></a></li>
+        <li><a href="https://www.sonelgaz.dz" target="_blank" rel="noopener" title="Sonelgaz" class="logo-tile"><img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/sonelgaz.png" alt="Sonelgaz" loading="lazy"></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section>
+    <div class="container">
+      <p class="eyebrow" style="text-align:center" data-reveal><span data-l="en">Track record</span><span data-l="fr">En chiffres</span></p>
+      <div class="stats">
+        <div data-reveal style="--reveal-delay:0ms"><div class="stat-num" data-count="10" data-suffix="+">10+</div><div class="stat-label"><span data-l="en">Years of experience</span><span data-l="fr">Années d’expérience</span></div></div>
+        <div data-reveal style="--reveal-delay:80ms"><div class="stat-num" data-count="30000" data-suffix="+">30,000+</div><div class="stat-label"><span data-l="en">Business users on the platform</span><span data-l="fr">Utilisateurs métier sur la plateforme</span></div></div>
+        <div data-reveal style="--reveal-delay:160ms"><div class="stat-num" data-count="70" data-suffix="%">70%</div><div class="stat-label"><span data-l="en">Performance gain on core workloads</span><span data-l="fr">Gain de performance sur les charges critiques</span></div></div>
+        <div data-reveal style="--reveal-delay:240ms"><div class="stat-num" data-count="60" data-suffix="%">60%</div><div class="stat-label"><span data-l="en">Review time cut by agentic AI</span><span data-l="fr">Temps de revue réduit par l’IA agentique</span></div></div>
+      </div>
+    </div>
+  </section>
 
   <!-- ABOUT -->
   <section id="about">
     <div class="container">
-      <p class="eyebrow" data-reveal>About</p>
-      <h2 class="section-title" data-reveal>Platform leadership, technical depth.</h2>
-      <p class="lead" style="margin-top:16px;" data-reveal>
-        Tech Lead Data &amp; Analytics with 10+ years of experience designing, modernizing, and governing enterprise analytics solutions across global and operational environments. Microsoft-certified in Microsoft Fabric, Azure Data Analytics, and Power BI, with experience in GCP BigQuery, Databricks, Snowflake, SAP HANA, SQL, Python, and automation. Combines hands-on technical depth with platform leadership to deliver secure, scalable, high-performing, and trusted analytics products - enabling governed self-service analytics, modern cloud data architectures, reliable semantic layers, and AI-assisted decision support.
-      </p>
+      <p class="eyebrow" data-reveal><span data-l="en">About</span><span data-l="fr">À propos</span></p>
+      <h2 class="section-title" data-reveal><span data-l="en">Platform leadership, hands-on technical depth.</span><span data-l="fr">Leadership de plateforme, expertise technique concrète.</span></h2>
+      <div data-reveal>
+        <p class="lead" style="margin-top:16px;" data-l="en">Tech Lead Data – Analytics &amp; AI with 10+ years of experience. I build governed data platforms and put AI on top of them. Microsoft-certified in Microsoft Fabric engineering, Azure data analytics, and Power BI, and a Microsoft Certified Trainer.</p>
+        <p class="lead" style="margin-top:16px;" data-l="fr">Tech Lead Data – Analytique &amp; IA avec plus de 10 ans d’expérience. Je conçois des plateformes data gouvernées et j’y déploie l’IA. Certifié Microsoft sur Microsoft Fabric (engineering), l’analytique de données Azure et Power BI, et Microsoft Certified Trainer.</p>
+        <p class="lead" style="margin-top:12px;" data-l="en">I combine hands-on technical depth with platform leadership to deliver secure, scalable, high-performing, and trusted analytics products — focused on governed, AI-enabled self-service analytics, modern cloud data architectures, reliable semantic layers, and AI-assisted decision support.</p>
+        <p class="lead" style="margin-top:12px;" data-l="fr">J’allie expertise technique opérationnelle et leadership de plateforme pour livrer des produits analytiques sécurisés, évolutifs, performants et fiables — avec un focus sur le self-service analytique gouverné et augmenté par l’IA, les architectures data cloud modernes, des couches sémantiques fiables et l’aide à la décision assistée par l’IA.</p>
+      </div>
     </div>
   </section>
 
   <!-- CORE EXPERTISE -->
   <section id="expertise">
     <div class="container">
-      <p class="eyebrow" data-reveal>Focus areas</p>
-      <h2 class="section-title" data-reveal>Core expertise</h2>
+      <p class="eyebrow" data-reveal><span data-l="en">Focus areas</span><span data-l="fr">Domaines clés</span></p>
+      <h2 class="section-title" data-reveal><span data-l="en">Core expertise</span><span data-l="fr">Expertises clés</span></h2>
       <div class="expertise-grid">
-        <div class="card card-hover expertise-item" data-reveal style="--reveal-delay:0ms"><span class="dot"></span><p>Enterprise Data &amp; Analytics Architecture</p></div>
-        <div class="card card-hover expertise-item" data-reveal style="--reveal-delay:40ms"><span class="dot"></span><p>Microsoft Fabric, Power BI &amp; Cloud Analytics Platforms</p></div>
-        <div class="card card-hover expertise-item" data-reveal style="--reveal-delay:80ms"><span class="dot"></span><p>Semantic Modeling, KPI Design &amp; Analytics Engineering</p></div>
-        <div class="card card-hover expertise-item" data-reveal style="--reveal-delay:120ms"><span class="dot"></span><p>Data Governance, Security, Access Management &amp; Center of Excellence</p></div>
-        <div class="card card-hover expertise-item" data-reveal style="--reveal-delay:0ms"><span class="dot"></span><p>Cloud Modernization: Azure, Google Cloud BigQuery, Databricks &amp; Snowflake</p></div>
-        <div class="card card-hover expertise-item" data-reveal style="--reveal-delay:40ms"><span class="dot"></span><p>Performance Engineering, Capacity Optimization &amp; Platform Reliability</p></div>
-        <div class="card card-hover expertise-item" data-reveal style="--reveal-delay:80ms"><span class="dot"></span><p>Agentic AI, Generative AI Enablement &amp; Analytics Automation</p></div>
-        <div class="card card-hover expertise-item" data-reveal style="--reveal-delay:120ms"><span class="dot"></span><p>Technical Leadership, Stakeholder Management &amp; Global Team Enablement</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="container">
-      <p class="eyebrow" data-reveal>Stack</p>
-      <h2 class="section-title" data-reveal>Technical skills</h2>
-      <div class="skills-grid">
-        <div class="card card-hover skill-card" data-reveal style="--reveal-delay:0ms">
-          <h3>Data &amp; Analytics Platforms</h3>
-          <ul>
-            <li class="tag">Microsoft Fabric</li><li class="tag">Power BI Desktop/Service/Premium</li>
-            <li class="tag">OneLake</li><li class="tag">Lakehouse</li><li class="tag">Semantic Models</li>
-            <li class="tag">Power BI Report Server</li><li class="tag">Power BI Embedded</li>
-            <li class="tag">Power BI REST API</li><li class="tag">Azure Synapse Analytics</li><li class="tag">Azure Data Factory</li>
-          </ul>
-        </div>
-        <div class="card card-hover skill-card" data-reveal style="--reveal-delay:60ms">
-          <h3>Cloud &amp; Data Platforms</h3>
-          <ul>
-            <li class="tag">Microsoft Azure</li><li class="tag">GCP BigQuery</li><li class="tag">Databricks</li>
-            <li class="tag">Snowflake</li><li class="tag">SAP HANA</li><li class="tag">SAP Business One HANA</li>
-            <li class="tag">Hadoop</li><li class="tag">Spark</li>
-          </ul>
-        </div>
-        <div class="card card-hover skill-card" data-reveal style="--reveal-delay:120ms">
-          <h3>Data Modeling &amp; Analytics Engineering</h3>
-          <ul>
-            <li class="tag">Dimensional Modeling</li><li class="tag">Star Schema</li><li class="tag">Snowflake Schema</li>
-            <li class="tag">Data Warehouse Design</li><li class="tag">Semantic Modeling</li><li class="tag">DAX</li>
-            <li class="tag">Power Query</li><li class="tag">DirectQuery</li><li class="tag">Composite Models</li>
-            <li class="tag">Incremental Refresh</li><li class="tag">Aggregation Tables</li><li class="tag">Query Folding</li>
-            <li class="tag">DAX Optimization</li><li class="tag">Performance Tuning</li>
-          </ul>
-        </div>
-        <div class="card card-hover skill-card" data-reveal style="--reveal-delay:0ms">
-          <h3>Data Integration &amp; Automation</h3>
-          <ul>
-            <li class="tag">Azure Data Factory</li><li class="tag">Microsoft Fabric Pipelines</li>
-            <li class="tag">ETL/ELT</li><li class="tag">Python</li><li class="tag">PowerShell</li>
-            <li class="tag">SQL</li><li class="tag">JavaScript</li><li class="tag">REST APIs</li>
-          </ul>
-        </div>
-        <div class="card card-hover skill-card" data-reveal style="--reveal-delay:60ms">
-          <h3>Governance, Security &amp; Operations</h3>
-          <ul>
-            <li class="tag">Data Governance</li><li class="tag">Data Quality</li><li class="tag">Data Lineage</li>
-            <li class="tag">Row-Level Security</li><li class="tag">Role-Based Access Control</li>
-            <li class="tag">Access Management</li><li class="tag">Tenant Administration</li>
-            <li class="tag">Workspace Governance</li><li class="tag">Capacity Management</li>
-            <li class="tag">Center of Excellence</li><li class="tag">Monitoring &amp; Operational Support</li>
-          </ul>
-        </div>
-        <div class="card card-hover skill-card" data-reveal style="--reveal-delay:120ms">
-          <h3>AI-Enabled Analytics</h3>
-          <ul>
-            <li class="tag">Enterprise Generative AI</li><li class="tag">Agentic AI</li>
-            <li class="tag">LLM-Enabled Analytics Workflows</li><li class="tag">AI-Assisted Documentation</li>
-            <li class="tag">Semantic Model Data Readiness</li><li class="tag">Analytics Automation</li>
-            <li class="tag">AI Governance Foundations</li><li class="tag">Natural-Language Analytics</li>
-            <li class="tag">Governed Data Products</li>
-          </ul>
-        </div>
-        <div class="card card-hover skill-card" data-reveal style="--reveal-delay:0ms">
-          <h3>ERP &amp; Business Applications</h3>
-          <ul>
-            <li class="tag">SAP Business One HANA</li><li class="tag">SAP B1 Analytics</li><li class="tag">Produmex</li>
-            <li class="tag">SAP Crystal Reports</li><li class="tag">Odoo CRM</li><li class="tag">Sopra HR Access</li>
-          </ul>
-        </div>
-        <div class="card card-hover skill-card" data-reveal style="--reveal-delay:60ms">
-          <h3>Project Management &amp; Methodologies</h3>
-          <ul>
-            <li class="tag">Agile</li><li class="tag">Scrum</li><li class="tag">SAP Activate</li>
-            <li class="tag">Accelerated Implementation Project</li><li class="tag">Stakeholder Workshops</li>
-            <li class="tag">Requirements Analysis</li><li class="tag">User Acceptance Testing</li>
-            <li class="tag">Technical Documentation</li><li class="tag">End-User Enablement</li>
-          </ul>
-        </div>
+        <div class="card card-hover expertise-item" data-reveal style="--reveal-delay:0ms"><span class="num">01</span><p><span data-l="en">Global data &amp; analytics platform architecture (Microsoft Fabric, Azure)</span><span data-l="fr">Architecture de plateformes data &amp; analytique mondiales (Microsoft Fabric, Azure)</span></p></div>
+        <div class="card card-hover expertise-item" data-reveal style="--reveal-delay:40ms"><span class="num">02</span><p><span data-l="en">Agentic and generative AI in production: MCP, LLM, RAG, Python</span><span data-l="fr">IA agentique et générative en production&nbsp;: MCP, LLM, RAG, Python</span></p></div>
+        <div class="card card-hover expertise-item" data-reveal style="--reveal-delay:80ms"><span class="num">03</span><p><span data-l="en">Governed semantic layer, accessible to agents and natural language</span><span data-l="fr">Couche sémantique gouvernée, accessible aux agents et en langage naturel</span></p></div>
+        <div class="card card-hover expertise-item" data-reveal style="--reveal-delay:120ms"><span class="num">04</span><p><span data-l="en">Large-scale performance and reliability engineering</span><span data-l="fr">Ingénierie de la performance et de la fiabilité à grande échelle</span></p></div>
+        <div class="card card-hover expertise-item" data-reveal style="--reveal-delay:0ms"><span class="num">05</span><p><span data-l="en">Data governance and security (RBAC/RLS), center of excellence</span><span data-l="fr">Gouvernance et sécurité des données (RBAC/RLS), centre d’excellence</span></p></div>
+        <div class="card card-hover expertise-item" data-reveal style="--reveal-delay:40ms"><span class="num">06</span><p><span data-l="en">International technical leadership, stakeholder management</span><span data-l="fr">Leadership technique international, gestion des parties prenantes</span></p></div>
+        <div class="card card-hover expertise-item" data-reveal style="--reveal-delay:80ms"><span class="num">07</span><p><span data-l="en">Cloud modernization: Fabric, Azure, BigQuery, Databricks, and Snowflake</span><span data-l="fr">Modernisation cloud&nbsp;: Fabric, Azure, BigQuery, Databricks et Snowflake</span></p></div>
       </div>
     </div>
   </section>
@@ -410,194 +366,302 @@
   <!-- EXPERIENCE -->
   <section id="experience">
     <div class="container">
-      <p class="eyebrow" data-reveal>Career</p>
-      <h2 class="section-title" data-reveal>Professional experience</h2>
+      <p class="eyebrow" data-reveal><span data-l="en">Career</span><span data-l="fr">Carrière</span></p>
+      <h2 class="section-title" data-reveal><span data-l="en">Professional experience</span><span data-l="fr">Expérience professionnelle</span></h2>
 
-      <div class="exp-card card card-hover" data-reveal>
+      <!-- L'Oréal -->
+      <article class="exp-card card" data-reveal>
         <div class="exp-head">
           <div>
-            <div class="exp-date">March 2023 – Present</div>
-            <div class="exp-title">Tech Lead Data &amp; Analytics</div>
-            <div class="exp-company">L'Oréal Beauty Tech Global Data Platform · Paris, France (Global remit: EU, SAPMENA, AMERICAS)</div>
+            <div class="exp-date"><span data-l="en">Mar 2023 – Present</span><span data-l="fr">Mars 2023 – Aujourd’hui</span></div>
+            <h3 class="exp-title"><span data-l="en">Tech Lead Data – Analytics &amp; AI</span><span data-l="fr">Tech Lead Data – Analytique &amp; IA</span></h3>
+            <div class="exp-company"><span data-l="en">L'Oréal Beauty Tech · Global Data Platform · Paris, France (global remit: EU, SAPMENA, Americas)</span><span data-l="fr">L'Oréal Beauty Tech · Global Data Platform · Paris, France (périmètre mondial&nbsp;: UE, SAPMENA, Amériques)</span></div>
           </div>
-          <a href="https://www.loreal.com" target="_blank" rel="noopener" aria-label="Loreal website" class="exp-logo">
-            <img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/loreal.png" alt="Loreal logo" loading="lazy">
-          </a>
+          <a href="https://www.loreal.com" target="_blank" rel="noopener" aria-label="L'Oréal" class="exp-logo"><img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/loreal.png" alt="L'Oréal" loading="lazy"></a>
         </div>
-        <p class="exp-intro">Provide technical leadership for global analytics capabilities within L'Oréal's data platform, supporting Finance, Supply Chain, Marketing, and other business domains. Contribute to the evolution of a scalable, governed, secure, and AI-ready analytics ecosystem.</p>
+        <p class="exp-intro" data-l="en">Technical leadership for global analytics capabilities within L'Oréal’s data platform, supporting Finance, Supply Chain, Marketing, and other business domains. I contribute to the evolution of a scalable, governed, secure, and AI-ready analytics ecosystem.</p>
+        <p class="exp-intro" data-l="fr">Leadership technique des capacités analytiques mondiales de la plateforme data de L'Oréal, au service de la Finance, de la Supply Chain, du Marketing et d’autres domaines métier. Je contribue à l’évolution d’un écosystème analytique évolutif, gouverné, sécurisé et prêt pour l’IA.</p>
 
-        <div class="exp-project">
-          <h4>Global Platform Architecture &amp; Governance</h4>
-          <ul>
-            <li>Govern an enterprise Power BI / Fabric tenant serving 30,000+ business users across 3 regions (4,000+ workspaces, 200,000+ items) with tiered governance, from policy setting to incident resolution.</li>
-            <li>Manage 7,684 CUs of Fabric capacity across 58 nodes, optimizing resource allocation and query performance for global workloads.</li>
-            <li>Establish platform-wide RBAC and RLS security policies, ensuring strict data compliance across Finance, Supply Chain, and Marketing domains.</li>
-            <li>Partner directly with Microsoft Product Engineering on L4 escalations; co-developed DAX Fusion optimization patterns adopted as global standards.</li>
-            <li>Beta-tested preview Fabric features (BigQuery mirroring, ADBC connector, Entra ID auth) to resolve performance bottlenecks prior to GA release.</li>
-          </ul>
+        <div class="exp-projects">
+          <div class="exp-project">
+            <h4><span data-l="en">Global Platform Architecture &amp; Governance</span><span data-l="fr">Architecture et gouvernance de la plateforme globale</span></h4>
+            <ul data-l="en">
+              <li><span>Governed the enterprise Power BI / Fabric tenant serving <span class="hl">30,000+ business users</span> across 3 regions (4,000+ workspaces, 200,000+ items) with tiered governance, from policy setting to incident resolution.</span></li>
+              <li><span>Manage <span class="hl">7,684 CUs</span> of Fabric capacity across 58 nodes, optimizing resource allocation and query performance for global workloads.</span></li>
+              <li><span>Established platform-wide RBAC and RLS security policies, ensuring strict data compliance across Finance, Supply Chain, and Marketing domains.</span></li>
+              <li><span>Partnered directly with Microsoft Product Engineering on L4 escalations; co-developed DAX Fusion optimization patterns adopted as global standards.</span></li>
+              <li><span>Beta-tested preview Fabric features (BigQuery mirroring, ADBC connector, Entra ID auth) to resolve performance bottlenecks before GA release.</span></li>
+            </ul>
+            <ul data-l="fr">
+              <li><span>Gouvernance du tenant Power BI / Fabric de l’entreprise&nbsp;: <span class="hl">plus de 30&nbsp;000 utilisateurs métier</span> sur 3 régions (plus de 4&nbsp;000 espaces de travail et 200&nbsp;000 éléments), avec une gouvernance à plusieurs niveaux, de la définition des politiques à la résolution des incidents.</span></li>
+              <li><span>Pilotage de <span class="hl">7&nbsp;684 CU</span> de capacité Fabric répartis sur 58 nœuds, en optimisant l’allocation des ressources et la performance des requêtes pour les charges mondiales.</span></li>
+              <li><span>Mise en place de politiques de sécurité RBAC et RLS à l’échelle de la plateforme, garantissant une stricte conformité des données pour la Finance, la Supply Chain et le Marketing.</span></li>
+              <li><span>Collaboration directe avec Microsoft Product Engineering sur les escalades L4&nbsp;; co-développement de patterns d’optimisation DAX Fusion adoptés comme standards mondiaux.</span></li>
+              <li><span>Bêta-test de fonctionnalités Fabric en préversion (mirroring BigQuery, connecteur ADBC, authentification Entra ID) pour lever des goulets d’étranglement avant leur disponibilité générale.</span></li>
+            </ul>
+          </div>
+
+          <div class="exp-project">
+            <h4><span data-l="en">Microsoft Fabric &amp; Cloud Data Modernization</span><span data-l="fr">Microsoft Fabric et modernisation data cloud</span></h4>
+            <ul data-l="en">
+              <li><span>Architected the technical migration strategy moving mission-critical semantic models (Retail, Finance Cockpit, Supply Chain) from GCP BigQuery to Fabric OneLake.</span></li>
+              <li><span>Modernized ETL pipelines using Fabric Mirroring, Notebooks, Pipelines, Data Warehouse, and KQL Eventhouse.</span></li>
+              <li><span>Rebuilt Row-Level Security (RLS) policies within Fabric while maintaining optimal query performance.</span></li>
+              <li><span>Evaluated storage modes (Direct Lake, DirectQuery, Import, Composite) through rigorous benchmarking to architect optimal workloads.</span></li>
+              <li><span>Built an automated reconciliation framework (PowerShell, Python, REST APIs) ensuring data fidelity with <span class="hl">no reported business disruption</span>.</span></li>
+            </ul>
+            <ul data-l="fr">
+              <li><span>Conception de la stratégie de migration technique des modèles sémantiques critiques (Retail, Finance Cockpit, Supply Chain) de GCP BigQuery vers Fabric OneLake.</span></li>
+              <li><span>Modernisation des pipelines ETL avec Fabric Mirroring, Notebooks, Pipelines, Data Warehouse et KQL Eventhouse.</span></li>
+              <li><span>Refonte des politiques de sécurité au niveau des lignes (RLS) dans Fabric en préservant des performances de requête optimales.</span></li>
+              <li><span>Évaluation des modes de stockage (Direct Lake, DirectQuery, Import, Composite) par des benchmarks rigoureux afin de concevoir des charges de travail optimales.</span></li>
+              <li><span>Développement d’un framework de réconciliation automatisé (PowerShell, Python, API REST) garantissant la fidélité des données, <span class="hl">sans aucune interruption métier signalée</span>.</span></li>
+            </ul>
+          </div>
+
+          <div class="exp-project">
+            <h4><span data-l="en">Performance Engineering &amp; Quality Assurance</span><span data-l="fr">Ingénierie de la performance et assurance qualité</span></h4>
+            <ul data-l="en">
+              <li><span>Re-engineered DirectQuery architectures, reducing 2–3-minute timeouts to <span class="hl">sub-10-second</span> response times for senior leadership.</span></li>
+              <li><span>Achieved a <span class="hl">70% performance boost</span> across core workloads by establishing and leading a global DirectQuery optimization task force.</span></li>
+              <li><span>Engineered an automated load-testing tool simulating 100+ concurrent users via DAX Studio and Fabric Notebooks; instituted as a mandatory certification gate for <span class="hl">400+ developers</span>.</span></li>
+              <li><span>Reduced deployment rollbacks by <span class="hl">80–90%</span> through performance certification standards.</span></li>
+              <li><span>Established a Confluence knowledge base for Developer Experience, Best Practices, and Performance Optimization; trained 50+ global teams on delivery standards and lineage tracking.</span></li>
+            </ul>
+            <ul data-l="fr">
+              <li><span>Refonte des architectures DirectQuery&nbsp;: des timeouts de 2 à 3 minutes ramenés à des temps de réponse <span class="hl">inférieurs à 10 secondes</span> pour la direction.</span></li>
+              <li><span><span class="hl">Gain de performance de 70&nbsp;%</span> sur les charges critiques grâce à la création et au pilotage d’une task force mondiale d’optimisation DirectQuery.</span></li>
+              <li><span>Conception d’un outil de test de charge automatisé simulant plus de 100 utilisateurs simultanés via DAX Studio et Fabric Notebooks&nbsp;; instauré comme étape de certification obligatoire pour <span class="hl">plus de 400 développeurs</span>.</span></li>
+              <li><span>Réduction de <span class="hl">80 à 90&nbsp;%</span> des retours arrière de déploiement grâce à des standards de certification de performance.</span></li>
+              <li><span>Création d’une base de connaissances Confluence (Developer Experience, bonnes pratiques, optimisation des performances)&nbsp;; formation de plus de 50 équipes dans le monde aux standards de livraison et au suivi du lignage.</span></li>
+            </ul>
+          </div>
+
+          <div class="exp-project">
+            <h4><span data-l="en">Agentic AI &amp; Generative AI in Production</span><span data-l="fr">IA agentique et IA générative en production</span></h4>
+            <ul data-l="en">
+              <li><span>Deployed agentic AI workflows in production for automated governance validation and documentation, using Python, the MCP protocol, and LLMs — cutting review time by <span class="hl">60%</span>.</span></li>
+              <li><span>Integrated the internal analytics knowledge base with the enterprise GenAI platform, <span class="hl">eliminating Tier-1 support tickets</span> through automated self-service.</span></li>
+              <li><span>Delivered dozens of governed semantic data assets to support enterprise generative AI and natural-language business querying.</span></li>
+            </ul>
+            <ul data-l="fr">
+              <li><span>Déploiement en production de workflows d’IA agentique pour la validation automatisée de la gouvernance et la documentation (Python, protocole MCP, LLM), réduisant le temps de revue de <span class="hl">60&nbsp;%</span>.</span></li>
+              <li><span>Intégration de la base de connaissances analytique interne à la plateforme d’IA générative de l’entreprise, <span class="hl">supprimant les tickets de support de niveau&nbsp;1</span> grâce au self-service automatisé.</span></li>
+              <li><span>Livraison de dizaines d’actifs de données sémantiques gouvernés pour l’IA générative d’entreprise et l’interrogation métier en langage naturel.</span></li>
+            </ul>
+          </div>
         </div>
 
-        <div class="exp-project">
-          <h4>Microsoft Fabric &amp; Cloud Data Modernization</h4>
-          <ul>
-            <li>Architected the technical migration strategy moving mission-critical semantic models (Retail, Finance Cockpit, Supply Chain) from GCP BigQuery to Fabric OneLake.</li>
-            <li>Modernized ETL pipelines using Fabric Mirroring, Notebooks, Pipelines, Data Warehouse, and KQL Eventhouse.</li>
-            <li>Rebuilt Row-Level Security (RLS) policies within Fabric while maintaining optimal query performance.</li>
-            <li>Evaluated storage modes (Direct Lake, DirectQuery, Import, Composite) through rigorous benchmarking to architect optimal workloads.</li>
-            <li>Built an automated reconciliation framework (PowerShell, Python, REST APIs) ensuring data fidelity with no reported business disruption.</li>
-          </ul>
+        <div class="exp-tags">
+          <span class="tag">Microsoft Fabric</span><span class="tag">Power BI</span><span class="tag">OneLake</span><span class="tag">BigQuery</span><span class="tag">DAX</span><span class="tag">KQL Eventhouse</span><span class="tag">Python</span><span class="tag">PowerShell</span><span class="tag">MCP</span><span class="tag">LLM</span><span class="tag"><span data-l="en">Agentic AI</span><span data-l="fr">IA agentique</span></span>
         </div>
+      </article>
 
-        <div class="exp-project">
-          <h4>Performance Engineering &amp; Quality Assurance</h4>
-          <ul>
-            <li>Re-engineered DirectQuery architectures, reducing 2–3-minute timeouts to sub-10-second response times for senior leadership.</li>
-            <li>Achieved a 70% performance boost across core workloads by establishing and leading a global DirectQuery optimization task force.</li>
-            <li>Engineered an automated load-testing tool simulating 100+ concurrent users via DAX Studio and Fabric Notebooks; instituted as a mandatory certification gate for 400+ developers.</li>
-            <li>Reduced deployment rollbacks by 80–90% through performance certification standards.</li>
-            <li>Established a Confluence knowledge base for Developer Experience, Best Practices, and Performance Optimization; trained 50+ global teams on delivery standards and lineage tracking.</li>
-          </ul>
-        </div>
-
-        <div class="exp-project">
-          <h4>AI-Enabled Analytics &amp; Automation</h4>
-          <ul>
-            <li>Deploy agentic AI workflows in production for automated governance validation and documentation, cutting manual review time by 60%.</li>
-            <li>Integrate the internal analytics knowledge base with the enterprise GenAI platform, eliminating Tier-1 support tickets through automated self-service.</li>
-            <li>Deliver dozens of governed semantic data assets to support enterprise Generative AI and natural-language business querying.</li>
-          </ul>
-        </div>
-
-        <div style="margin-top:14px;">
-          <span class="tag">Microsoft Fabric</span><span class="tag">Power BI</span><span class="tag">OneLake</span><span class="tag">BigQuery</span><span class="tag">DAX</span><span class="tag">KQL Eventhouse</span><span class="tag">PowerShell</span><span class="tag">Python</span><span class="tag">Agentic AI</span><span class="tag">Generative AI</span>
-        </div>
-      </div>
-
-      <div class="exp-card card card-hover" data-reveal>
+      <!-- KIA -->
+      <article class="exp-card card" data-reveal>
         <div class="exp-head">
           <div>
-            <div class="exp-date">Aug 2018 – Mar 2023</div>
-            <div class="exp-title">BI, Data &amp; ERP Consultant</div>
+            <div class="exp-date"><span data-l="en">Aug 2018 – Mar 2023</span><span data-l="fr">Août 2018 – Mars 2023</span></div>
+            <h3 class="exp-title"><span data-l="en">BI, Data &amp; ERP Consultant</span><span data-l="fr">Consultant BI, Data &amp; ERP</span></h3>
             <div class="exp-company">KIA</div>
           </div>
-          <a href="https://www.kia.com" target="_blank" rel="noopener" aria-label="KIA website" class="exp-logo">
-            <img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/kia.png" alt="KIA logo" loading="lazy">
-          </a>
+          <a href="https://www.kia.com" target="_blank" rel="noopener" aria-label="KIA" class="exp-logo"><img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/kia.png" alt="KIA" loading="lazy"></a>
         </div>
-        <p class="exp-intro">Delivered business intelligence, data integration, and ERP initiatives supporting supply chain, sales, customer relationship management, and human resources operations.</p>
-
+        <p class="exp-intro" data-l="en">Business intelligence, data integration, and ERP initiatives supporting supply chain, sales, CRM, and HR.</p>
+        <p class="exp-intro" data-l="fr">Mise en œuvre d’initiatives de business intelligence, d’intégration de données et d’ERP au service de la supply chain, des ventes, du CRM et des RH.</p>
         <div class="exp-project">
-          <h4>Supply Chain Analytics &amp; Business Intelligence</h4>
-          <ul>
-            <li>Architected an end-to-end analytics platform spanning procurement, logistics, manufacturing, inventory, sales, and CRM, serving 1000+ business users from operational teams to C-suite.</li>
-            <li>Defined enterprise KPI frameworks through structured workshops with 50+ stakeholders across 6 business domains; standardized reporting priorities and analytical dimensions.</li>
-            <li>Built a data integration layer using Talend ETL to unify SAP, Produmex, Odoo, HR Access, and legacy Excel sources; designed star schemas processing 10k+ records/day with automated cleansing rules.</li>
-            <li>Developed SAP HANA SQL procedures and complex DAX calculations powering Power BI dashboards for supplier compliance, transportation costs, and delivery performance; reduced manual reporting time by 60%.</li>
-            <li>Established Power BI workspace governance and RBAC security for 50+ reports; trained 100+ users on self-service analytics and best practices.</li>
+          <ul data-l="en">
+            <li><span>Led the development of Talend integration layers unifying SAP, Produmex, Odoo, and legacy sources, including star schemas and automated data-cleansing rules.</span></li>
+            <li><span>Designed enterprise KPI frameworks with <span class="hl">50+ stakeholders</span> across six domains, standardizing reporting priorities and analytical dimensions.</span></li>
+            <li><span>Developed complex calculations (DAX, SAP) for supplier compliance and transportation costs, reducing development time by <span class="hl">70%</span>.</span></li>
+            <li><span>Led RBAC governance (50+ data products) and the deployments of SAP B1 HANA, Odoo CRM (50+ sales representatives), and Sopra HR Access (<span class="hl">1,000+ employees, 8 entities</span>).</span></li>
+          </ul>
+          <ul data-l="fr">
+            <li><span>Pilotage du développement de couches d’intégration Talend unifiant SAP, Produmex, Odoo et des sources historiques, avec schémas en étoile et règles automatisées de nettoyage des données.</span></li>
+            <li><span>Conception de référentiels de KPI d’entreprise avec <span class="hl">plus de 50 parties prenantes</span> sur six domaines, harmonisant les priorités de reporting et les axes d’analyse.</span></li>
+            <li><span>Développement de calculs complexes (DAX, SAP) sur la conformité fournisseurs et les coûts de transport, réduisant le temps de développement de <span class="hl">70&nbsp;%</span>.</span></li>
+            <li><span>Pilotage de la gouvernance RBAC (plus de 50 produits data) et des déploiements de SAP B1 HANA, Odoo CRM (plus de 50 commerciaux) et Sopra HR Access (<span class="hl">plus de 1&nbsp;000 collaborateurs, 8 entités</span>).</span></li>
           </ul>
         </div>
-
-        <div class="exp-project">
-          <h4>CRM &amp; HR Transformation</h4>
-          <ul>
-            <li>Led the full-cycle implementation of Odoo CRM and customer portal for 50+ sales users; improved sales-order visibility and after-sales tracking, reducing order inquiry response time from 2 days to 4 hours.</li>
-            <li>Directed the deployment of Sopra HR Access covering payroll, talent management, and time/attendance for 1000+ employees across 8 entities; delivered workforce analytics dashboards enabling real-time headcount visibility for 3 manufacturing plants.</li>
-          </ul>
+        <div class="exp-tags">
+          <span class="tag">Talend</span><span class="tag">SAP B1 HANA</span><span class="tag">Produmex</span><span class="tag">Odoo CRM</span><span class="tag">Sopra HR Access</span><span class="tag">DAX</span><span class="tag">RBAC</span>
         </div>
+      </article>
 
-        <div style="margin-top:14px;">
-          <span class="tag">SAP HANA</span><span class="tag">Talend</span><span class="tag">Odoo</span><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">RBAC</span><span class="tag">Sopra HR Access</span>
-        </div>
-      </div>
-
-      <div class="exp-card card card-hover" data-reveal>
+      <!-- Hyundai -->
+      <article class="exp-card card" data-reveal>
         <div class="exp-head">
           <div>
-            <div class="exp-date">Jun 2016 – Aug 2018</div>
-            <div class="exp-title">BI, Data &amp; ERP Consultant</div>
+            <div class="exp-date"><span data-l="en">Jun 2016 – Aug 2018</span><span data-l="fr">Juin 2016 – Août 2018</span></div>
+            <h3 class="exp-title"><span data-l="en">BI, Data &amp; ERP Consultant</span><span data-l="fr">Consultant BI, Data &amp; ERP</span></h3>
             <div class="exp-company">Hyundai</div>
           </div>
-          <a href="https://www.hyundai.com" target="_blank" rel="noopener" aria-label="Hyundai website" class="exp-logo">
-            <img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/Hyundai.png" alt="Hyundai logo" loading="lazy">
-          </a>
+          <a href="https://www.hyundai.com" target="_blank" rel="noopener" aria-label="Hyundai" class="exp-logo"><img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/Hyundai.png" alt="Hyundai" loading="lazy"></a>
         </div>
-        <p class="exp-intro">Delivered manufacturing analytics and ERP transformation initiatives to improve operational visibility, supply chain execution, and data quality.</p>
-
+        <p class="exp-intro" data-l="en">ERP, production, and processing analytics initiatives to improve operational visibility, execution, and data quality.</p>
+        <p class="exp-intro" data-l="fr">Initiatives ERP et analytique de production pour améliorer la visibilité opérationnelle, l’exécution et la qualité des données.</p>
         <div class="exp-project">
-          <h4>Manufacturing Performance Management &amp; Analytics</h4>
-          <ul>
-            <li>Architected a centralized manufacturing analytics platform providing near-real-time visibility into production, warehouse operations, inventory, costs, and quality for 500+ users across 2 plants/sites.</li>
-            <li>Defined an operational KPI framework with manufacturing and supply chain leadership, standardizing metrics for production efficiency, OEE, quality defect rates, and inventory turnover across 6 production lines.</li>
-            <li>Built automated ETL pipelines consolidating SAP HANA, Produmex, CSV, and Excel sources; designed data models processing 5k+ records/day to power Power BI dashboards.</li>
-            <li>Enabled real-time quality alerting, reducing scrap by 60% through production monitoring dashboards adopted by 20+ operators/managers.</li>
+          <ul data-l="en">
+            <li><span>Designed a production analytics platform for <span class="hl">500+ users across two sites</span>, with a KPI framework built with production and supply chain teams.</span></li>
+            <li><span>Implemented automated ETL pipelines and star-schema data models.</span></li>
+            <li><span>Enabled real-time quality alerting through production monitoring dashboards adopted by 20+ operators and managers, <span class="hl">reducing scrap by 60%</span>.</span></li>
+            <li><span>Led the end-to-end implementation of SAP Business One HANA: project management, workshops with 20+ stakeholders, configuration, installation, and data migration.</span></li>
+          </ul>
+          <ul data-l="fr">
+            <li><span>Conception d’une plateforme d’analytique de production pour <span class="hl">plus de 500 utilisateurs sur deux sites</span>, avec un référentiel de KPI co-construit avec la production et la supply chain.</span></li>
+            <li><span>Mise en place de pipelines ETL automatisés et de modèles de données en étoile.</span></li>
+            <li><span>Alertes qualité en temps réel via des tableaux de bord de suivi de production adoptés par plus de 20 opérateurs et managers, <span class="hl">réduisant les rebuts de 60&nbsp;%</span>.</span></li>
+            <li><span>Pilotage de bout en bout de l’implémentation de SAP Business One HANA&nbsp;: gestion de projet, ateliers avec plus de 20 parties prenantes, paramétrage, installation et migration des données.</span></li>
           </ul>
         </div>
-
-        <div class="exp-project">
-          <h4>SAP Business One HANA &amp; Produmex ERP Implementation</h4>
-          <ul>
-            <li>Led the end-to-end implementation of SAP Business One HANA + Produmex integration for manufacturing operations, managing an 8-month rollout across 3 sites.</li>
-            <li>Directed the full project lifecycle: requirements analysis, cross-functional workshops with 20+ stakeholders, system configuration, technical installation, and master-data migration.</li>
-            <li>Developed an operational reporting suite using SAP Crystal Reports; delivered post-go-live support and training for 50+ end users.</li>
-          </ul>
+        <div class="exp-tags">
+          <span class="tag">SAP B1 HANA</span><span class="tag">ETL</span><span class="tag"><span data-l="en">Star Schema</span><span data-l="fr">Schéma en étoile</span></span><span class="tag"><span data-l="en">Production Analytics</span><span data-l="fr">Analytique de production</span></span><span class="tag">KPI</span>
         </div>
+      </article>
 
-        <div style="margin-top:14px;">
-          <span class="tag">SAP B1 HANA</span><span class="tag">Produmex</span><span class="tag">Power BI</span><span class="tag">Crystal Reports</span><span class="tag">OEE</span>
-        </div>
-      </div>
-
-      <div class="exp-card card card-hover" data-reveal>
+      <!-- Renault -->
+      <article class="exp-card card" data-reveal>
         <div class="exp-head">
           <div>
-            <div class="exp-date">Oct 2015 – Jun 2016</div>
-            <div class="exp-title">ERP Consultant</div>
+            <div class="exp-date"><span data-l="en">Oct 2015 – Jun 2016</span><span data-l="fr">Oct. 2015 – Juin 2016</span></div>
+            <h3 class="exp-title"><span data-l="en">ERP Consultant</span><span data-l="fr">Consultant ERP</span></h3>
             <div class="exp-company">Renault</div>
           </div>
-            <a href="https://www.renault.com" target="_blank" rel="noopener" aria-label="Renault website" class="exp-logo">
-            <img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/Renault.png" alt="Renault logo" loading="lazy">
-</a>
-
+          <a href="https://www.renault.com" target="_blank" rel="noopener" aria-label="Renault" class="exp-logo"><img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/Renault.png" alt="Renault" loading="lazy"></a>
         </div>
-        <p class="exp-intro">Supported the deployment and operational adoption of a dealer management system across authorized dealer agencies.</p>
+        <p class="exp-intro" data-l="en">Support for the rollout and operational implementation of a dealer management system (DMS) within the authorized dealer network.</p>
+        <p class="exp-intro" data-l="fr">Accompagnement du déploiement et de la mise en œuvre opérationnelle d’un système de gestion des concessions (DMS) au sein du réseau de concessionnaires agréés.</p>
         <div class="exp-project">
-          <ul>
-            <li>Supported the implementation and administration of a Dealer Management System (DMS) to centralize dealer operations across the authorized network.</li>
-            <li>Deployed and supported the platform for multiple dealer agencies, helping ensure operational continuity and user adoption.</li>
-            <li>Conducted business-needs analysis and delivered end-user training to improve system utilization and user satisfaction.</li>
-            <li>Collaborated with development and business teams to support system integration and improve data consistency across dealer operations.</li>
-            <li>Established data-consolidation and monitoring processes to strengthen data integrity and synchronization between dealer systems.</li>
-            <li>Produced monthly performance and management reports aligned with operational-monitoring and strategic-management needs.</li>
-            <li>Contributed to the design and implementation of digital solutions supporting dealer operations and customer engagement.</li>
-            <li>Supported network and security administration activities using Sophos solutions.</li>
+          <ul data-l="en">
+            <li><span>Supported the deployment and administration of the DMS: business requirements analysis, change management, and adoption across multiple dealerships.</span></li>
+            <li><span>Implemented data consolidation and monitoring across dealership systems and prepared performance reports for operational and strategic management.</span></li>
+          </ul>
+          <ul data-l="fr">
+            <li><span>Accompagnement du déploiement et de l’administration du DMS&nbsp;: analyse des besoins métier, conduite du changement et adoption dans plusieurs concessions.</span></li>
+            <li><span>Mise en place de la consolidation et du suivi des données entre les systèmes des concessions, et production de rapports de performance pour le pilotage opérationnel et stratégique.</span></li>
           </ul>
         </div>
-        <div style="margin-top:14px;"><span class="tag">DMS</span><span class="tag">Data Consolidation</span><span class="tag">Sophos</span></div>
-      </div>
+        <div class="exp-tags">
+          <span class="tag">DMS</span><span class="tag"><span data-l="en">Data Consolidation</span><span data-l="fr">Consolidation de données</span></span><span class="tag"><span data-l="en">Change Management</span><span data-l="fr">Conduite du changement</span></span>
+        </div>
+      </article>
 
-      <div class="exp-card card card-hover" data-reveal>
+      <!-- Sonelgaz -->
+      <article class="exp-card card" data-reveal>
         <div class="exp-head">
           <div>
-            <div class="exp-date">Nov 2014 – Jun 2015</div>
-            <div class="exp-title">Data Analyst Intern</div>
+            <div class="exp-date"><span data-l="en">Nov 2014 – Jun 2015</span><span data-l="fr">Nov. 2014 – Juin 2015</span></div>
+            <h3 class="exp-title"><span data-l="en">Data Analyst Intern</span><span data-l="fr">Stagiaire Data Analyst</span></h3>
             <div class="exp-company">Sonelgaz</div>
           </div>
-            <a href="https://www.sonelgaz.dz" target="_blank" rel="noopener" aria-label="Sonelgaz website" class="exp-logo">
-          <img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/sonelgaz.png" alt="Sonelgaz logo" loading="lazy">
-</a>
+          <a href="https://www.sonelgaz.dz" target="_blank" rel="noopener" aria-label="Sonelgaz" class="exp-logo"><img src="https://raw.githubusercontent.com/ABENSOULA/abensoula.github.io/refs/heads/main/Assets/sonelgaz.png" alt="Sonelgaz" loading="lazy"></a>
         </div>
-        <p class="exp-intro">Contributed to the delivery of a business intelligence solution supporting human resources reporting and workforce decision-making.</p>
+        <p class="exp-intro" data-l="en">Contribution to a strategic intelligence solution supporting workforce management and HR decision-making.</p>
+        <p class="exp-intro" data-l="fr">Contribution à la mise en place d’une solution de pilotage stratégique pour la gestion des effectifs et la prise de décision RH.</p>
         <div class="exp-project">
-          <ul>
-            <li>Gathered requirements with Human Resources stakeholders to define reporting needs, analytical dimensions, workforce indicators, and management priorities.</li>
-            <li>Designed and implemented a Business Intelligence solution supporting HR analytics and workforce-planning activities.</li>
-            <li>Developed and orchestrated ETL processes using Talend to integrate and transform HR data from multiple sources.</li>
-            <li>Defined and optimized HR KPIs, including payroll evolution, internal mobility rate, recruitment cost, and workforce-monitoring indicators.</li>
-            <li>Developed SQL queries in SpagoBI to support KPI calculation and performance-optimized data retrieval.</li>
-            <li>Designed and deployed interactive reports and dashboards to support payroll analysis, workforce monitoring, and HR decision support.</li>
+          <ul data-l="en">
+            <li><span>Designed an HR BI solution for workforce management: gathering HR requirements, orchestrating ETL workflows (Talend), and defining KPIs (total payroll, internal mobility, recruitment costs).</span></li>
+            <li><span>Developed SQL queries (SpagoBI) and deployed interactive data products to support workforce decision-making.</span></li>
+          </ul>
+          <ul data-l="fr">
+            <li><span>Conception d’une solution BI RH pour la gestion des effectifs&nbsp;: recueil des besoins RH, orchestration des flux ETL (Talend) et définition des KPI (masse salariale, mobilité interne, coûts de recrutement).</span></li>
+            <li><span>Développement de requêtes SQL (SpagoBI) et déploiement de produits data interactifs pour éclairer les décisions sur les effectifs.</span></li>
           </ul>
         </div>
-        <div style="margin-top:14px;"><span class="tag">Talend</span><span class="tag">SpagoBI</span><span class="tag">SQL</span></div>
+        <div class="exp-tags"><span class="tag">Talend</span><span class="tag">SpagoBI</span><span class="tag">SQL</span><span class="tag"><span data-l="en">HR Analytics</span><span data-l="fr">Analytique RH</span></span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <p class="eyebrow" data-reveal>Stack</p>
+      <h2 class="section-title" data-reveal><span data-l="en">Technical skills</span><span data-l="fr">Compétences techniques</span></h2>
+      <div class="skills-grid">
+        <div class="card card-hover skill-card" data-reveal style="--reveal-delay:0ms">
+          <h3>Cloud</h3>
+          <ul>
+            <li class="tag">Microsoft Fabric</li><li class="tag">Microsoft Azure</li><li class="tag">GCP BigQuery</li>
+            <li class="tag">Databricks</li><li class="tag">Snowflake</li>
+          </ul>
+        </div>
+        <div class="card card-hover skill-card" data-reveal style="--reveal-delay:60ms">
+          <h3><span data-l="en">Agentic AI &amp; GenAI</span><span data-l="fr">IA agentique &amp; GenAI</span></h3>
+          <ul>
+            <li class="tag">Microsoft Foundry</li><li class="tag">LLM</li><li class="tag">RAG</li><li class="tag">MCP</li>
+            <li class="tag">Skills</li><li class="tag">Agent Framework</li><li class="tag">Python</li>
+            <li class="tag"><span data-l="en">Natural Language Processing</span><span data-l="fr">Traitement du langage naturel</span></li>
+          </ul>
+        </div>
+        <div class="card card-hover skill-card" data-reveal style="--reveal-delay:0ms">
+          <h3><span data-l="en">Modeling, Quality &amp; Performance</span><span data-l="fr">Modélisation, qualité &amp; performance</span></h3>
+          <ul>
+            <li class="tag"><span data-l="en">Dimensional Modeling</span><span data-l="fr">Modélisation dimensionnelle</span></li>
+            <li class="tag"><span data-l="en">Star Schema</span><span data-l="fr">Schéma en étoile</span></li>
+            <li class="tag"><span data-l="en">Snowflake Schema</span><span data-l="fr">Schéma en flocon</span></li>
+            <li class="tag"><span data-l="en">Data Warehouse Design</span><span data-l="fr">Conception d’entrepôt de données</span></li>
+            <li class="tag"><span data-l="en">Semantic Modeling</span><span data-l="fr">Modélisation sémantique</span></li>
+            <li class="tag">DAX</li><li class="tag">Power Query</li><li class="tag">DirectQuery</li>
+            <li class="tag"><span data-l="en">Composite Models</span><span data-l="fr">Modèles composites</span></li>
+            <li class="tag"><span data-l="en">Aggregation Tables</span><span data-l="fr">Tables d’agrégation</span></li>
+            <li class="tag">Query Folding</li>
+            <li class="tag"><span data-l="en">DAX Optimization</span><span data-l="fr">Optimisation DAX</span></li>
+          </ul>
+        </div>
+        <div class="card card-hover skill-card" data-reveal style="--reveal-delay:60ms">
+          <h3>Power BI</h3>
+          <ul>
+            <li class="tag">Desktop</li><li class="tag">Service</li><li class="tag">Premium</li>
+            <li class="tag"><span data-l="en">Tenant Administration</span><span data-l="fr">Administration du tenant</span></li>
+            <li class="tag"><span data-l="en">Governance</span><span data-l="fr">Gouvernance</span></li>
+            <li class="tag">Audit</li>
+            <li class="tag"><span data-l="en">REST API</span><span data-l="fr">API REST</span></li>
+          </ul>
+        </div>
+        <div class="card card-hover skill-card" data-reveal style="--reveal-delay:0ms">
+          <h3><span data-l="en">Integration &amp; Automation</span><span data-l="fr">Intégration &amp; automatisation</span></h3>
+          <ul>
+            <li class="tag">Fabric Dataflow Gen2</li><li class="tag">Fabric Pipelines</li><li class="tag">Fabric Notebooks</li>
+            <li class="tag">ETL/ELT</li><li class="tag">Python</li><li class="tag">PowerShell</li><li class="tag">SQL</li><li class="tag">JavaScript</li>
+            <li class="tag"><span data-l="en">Medallion Architecture</span><span data-l="fr">Architecture médaillon</span></li>
+            <li class="tag">Streaming &amp; KQL</li><li class="tag">CI/CD</li>
+          </ul>
+        </div>
+        <div class="card card-hover skill-card" data-reveal style="--reveal-delay:60ms">
+          <h3><span data-l="en">Governance, Security &amp; Operations</span><span data-l="fr">Gouvernance, sécurité &amp; opérations</span></h3>
+          <ul>
+            <li class="tag"><span data-l="en">AI Governance</span><span data-l="fr">Gouvernance de l’IA</span></li>
+            <li class="tag"><span data-l="en">Data Governance</span><span data-l="fr">Gouvernance des données</span></li>
+            <li class="tag"><span data-l="en">Data Quality</span><span data-l="fr">Qualité des données</span></li>
+            <li class="tag"><span data-l="en">Data Lineage</span><span data-l="fr">Lignage des données</span></li>
+            <li class="tag">Row-Level Security</li><li class="tag">Role-Based Access Control</li>
+            <li class="tag"><span data-l="en">Access Management</span><span data-l="fr">Gestion des accès</span></li>
+            <li class="tag"><span data-l="en">Tenant Administration</span><span data-l="fr">Administration du tenant</span></li>
+            <li class="tag"><span data-l="en">Workspace Governance</span><span data-l="fr">Gouvernance des espaces de travail</span></li>
+            <li class="tag"><span data-l="en">Capacity Management</span><span data-l="fr">Gestion des capacités</span></li>
+            <li class="tag"><span data-l="en">Center of Excellence</span><span data-l="fr">Centre d’excellence</span></li>
+            <li class="tag"><span data-l="en">Monitoring &amp; Operational Support</span><span data-l="fr">Supervision &amp; support opérationnel</span></li>
+            <li class="tag">Microsoft Purview</li>
+          </ul>
+        </div>
+        <div class="card card-hover skill-card" data-reveal style="--reveal-delay:0ms">
+          <h3><span data-l="en">Project Management</span><span data-l="fr">Gestion de projet</span></h3>
+          <ul>
+            <li class="tag">Agile</li><li class="tag">Scrum</li><li class="tag">SAP Activate</li>
+            <li class="tag">Accelerated Implementation Project</li>
+            <li class="tag"><span data-l="en">Stakeholder Workshops</span><span data-l="fr">Ateliers avec les parties prenantes</span></li>
+            <li class="tag"><span data-l="en">Requirements Analysis</span><span data-l="fr">Analyse des besoins</span></li>
+            <li class="tag"><span data-l="en">User Acceptance Testing</span><span data-l="fr">Recette utilisateur</span></li>
+            <li class="tag">Documentation</li>
+          </ul>
+        </div>
+        <div class="card card-hover skill-card" data-reveal style="--reveal-delay:60ms">
+          <h3>ERP</h3>
+          <ul>
+            <li class="tag">SAP Business One</li><li class="tag">Produmex</li><li class="tag">Odoo</li><li class="tag">Sopra HR</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -605,19 +669,17 @@
   <!-- CERTIFICATIONS -->
   <section id="certifications">
     <div class="container">
-      <p class="eyebrow" data-reveal>Credentials</p>
-      <h2 class="section-title" data-reveal>Training and certifications</h2>
+      <p class="eyebrow" data-reveal><span data-l="en">Credentials</span><span data-l="fr">Diplômes &amp; certifications</span></p>
+      <h2 class="section-title" data-reveal><span data-l="en">Training and certifications</span><span data-l="fr">Formations et certifications</span></h2>
       <div class="cert-grid">
-        <div class="card card-hover cert-item new" data-reveal style="--reveal-delay:0ms"><span class="icon">🆕</span><div><div class="name">Microsoft Certified: Fabric Data Engineer Associate (DP-700)</div><div class="date">Oct 2025</div></div></div>
-        <div class="card card-hover cert-item" data-reveal style="--reveal-delay:40ms"><span class="icon">🏅</span><div><div class="name">Microsoft Certified Trainer (MCT)</div><div class="date">Sep 2025</div></div></div>
-        <div class="card card-hover cert-item" data-reveal style="--reveal-delay:80ms"><span class="icon">🏅</span><div><div class="name">Fabric Analytics Engineer Associate (DP-600)</div><div class="date">Jun 2024</div></div></div>
-        <div class="card card-hover cert-item" data-reveal style="--reveal-delay:120ms"><span class="icon">🏅</span><div><div class="name">Azure Data Fundamentals (DP-900)</div><div class="date">Dec 2023</div></div></div>
-        <div class="card card-hover cert-item" data-reveal style="--reveal-delay:0ms"><span class="icon">🏅</span><div><div class="name">Azure Enterprise Data Analyst Associate (DP-500)</div><div class="date">Sep 2023</div></div></div>
-        <div class="card card-hover cert-item" data-reveal style="--reveal-delay:40ms"><span class="icon">🏅</span><div><div class="name">Databricks Lakehouse Fundamentals Accreditation</div><div class="date">Feb 2023</div></div></div>
-        <div class="card card-hover cert-item" data-reveal style="--reveal-delay:80ms"><span class="icon">🏅</span><div><div class="name">Azure Fundamentals (AZ-900)</div><div class="date">Jan 2023</div></div></div>
-        <div class="card card-hover cert-item" data-reveal style="--reveal-delay:120ms"><span class="icon">🏅</span><div><div class="name">Data Analyst Associate (DA-100 / PL-300)</div><div class="date">Oct 2021</div></div></div>
-        <div class="card card-hover cert-item" data-reveal style="--reveal-delay:0ms"><span class="icon">🏅</span><div><div class="name">SAP B1 Application Associate / Activate Project Manager</div><div class="date">Jul 2017</div></div></div>
-        <div class="card card-hover cert-item" data-reveal style="--reveal-delay:40ms"><span class="icon">🎓</span><div><div class="name">Engineering Degree in Computer Science - ESI</div><div class="date">Jun 2015</div></div></div>
+        <div class="card card-hover cert-item new" data-reveal style="--reveal-delay:0ms"><span class="icon">🏅</span><div><div class="name">Microsoft Certified: Fabric Data Engineer Associate (DP-700)<span class="badge-new"><span data-l="en">Latest</span><span data-l="fr">Récent</span></span></div><div class="date"><span data-l="en">Oct 2025</span><span data-l="fr">Oct. 2025</span></div></div></div>
+        <div class="card card-hover cert-item" data-reveal style="--reveal-delay:40ms"><span class="icon">🎤</span><div><div class="name">Microsoft Certified Trainer (MCT)</div><div class="date"><span data-l="en">Sep 2025</span><span data-l="fr">Sept. 2025</span></div></div></div>
+        <div class="card card-hover cert-item" data-reveal style="--reveal-delay:0ms"><span class="icon">🏅</span><div><div class="name">Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)</div><div class="date"><span data-l="en">Jun 2024</span><span data-l="fr">Juin 2024</span></div></div></div>
+        <div class="card card-hover cert-item" data-reveal style="--reveal-delay:40ms"><span class="icon">🏅</span><div><div class="name">Microsoft Certified: Azure Enterprise Data Analyst Associate (DP-500)</div><div class="date"><span data-l="en">Sep 2023</span><span data-l="fr">Sept. 2023</span></div></div></div>
+        <div class="card card-hover cert-item" data-reveal style="--reveal-delay:0ms"><span class="icon">🏅</span><div><div class="name">Databricks Lakehouse Fundamentals Accreditation</div><div class="date"><span data-l="en">Feb 2023</span><span data-l="fr">Févr. 2023</span></div></div></div>
+        <div class="card card-hover cert-item" data-reveal style="--reveal-delay:40ms"><span class="icon">🏅</span><div><div class="name">Microsoft Certified: Data Analyst Associate (DA-100 / PL-300)</div><div class="date"><span data-l="en">Oct 2021</span><span data-l="fr">Oct. 2021</span></div></div></div>
+        <div class="card card-hover cert-item" data-reveal style="--reveal-delay:0ms"><span class="icon">🏅</span><div><div class="name">SAP B1 Application Associate · SAP B1 Activate Project Manager</div><div class="date"><span data-l="en">Jul 2017</span><span data-l="fr">Juil. 2017</span></div></div></div>
+        <div class="card card-hover cert-item" data-reveal style="--reveal-delay:40ms"><span class="icon">🎓</span><div><div class="name"><span data-l="en">Engineering Degree in Computer Science – ESI</span><span data-l="fr">Diplôme d’ingénieur en informatique – ESI</span></div><div class="date"><span data-l="en">Jun 2015</span><span data-l="fr">Juin 2015</span></div></div></div>
       </div>
     </div>
   </section>
@@ -625,20 +687,20 @@
   <!-- TIMELINE -->
   <section id="timeline">
     <div class="container">
-      <p class="eyebrow" data-reveal>Path</p>
-      <h2 class="section-title" data-reveal>Timeline &amp; education</h2>
+      <p class="eyebrow" data-reveal><span data-l="en">Path</span><span data-l="fr">Parcours</span></p>
+      <h2 class="section-title" data-reveal><span data-l="en">Timeline &amp; education</span><span data-l="fr">Parcours &amp; formation</span></h2>
       <ol class="timeline" data-reveal>
-        <li><div class="tl-date">Since March 2023</div><div class="tl-title">Tech Lead Data &amp; Analytics</div><div class="tl-company">L'Oréal Beauty Tech Global Data Platform</div></li>
-        <li><div class="tl-date">Aug 2018 – Mar 2023</div><div class="tl-title">BI, Data &amp; ERP Consultant</div><div class="tl-company">KIA</div></li>
-        <li><div class="tl-date">Jun 2016 – Aug 2018</div><div class="tl-title">BI, Data &amp; ERP Consultant</div><div class="tl-company">Hyundai</div></li>
-        <li><div class="tl-date">Oct 2015 – Jun 2016</div><div class="tl-title">ERP Consultant</div><div class="tl-company">Renault</div></li>
-        <li><div class="tl-date">Nov 2014 – Jun 2015</div><div class="tl-title">Data Analyst Intern</div><div class="tl-company">Sonelgaz</div></li>
-        <li><div class="tl-date">Jun 2015</div><div class="tl-title">Engineering Degree in Computer Science</div><div class="tl-company">ESI</div></li>
+        <li><div class="tl-date"><span data-l="en">Since March 2023</span><span data-l="fr">Depuis mars 2023</span></div><div class="tl-title"><span data-l="en">Tech Lead Data – Analytics &amp; AI</span><span data-l="fr">Tech Lead Data – Analytique &amp; IA</span></div><div class="tl-company">L'Oréal Beauty Tech · Global Data Platform</div></li>
+        <li><div class="tl-date"><span data-l="en">Aug 2018 – Mar 2023</span><span data-l="fr">Août 2018 – Mars 2023</span></div><div class="tl-title"><span data-l="en">BI, Data &amp; ERP Consultant</span><span data-l="fr">Consultant BI, Data &amp; ERP</span></div><div class="tl-company">KIA</div></li>
+        <li><div class="tl-date"><span data-l="en">Jun 2016 – Aug 2018</span><span data-l="fr">Juin 2016 – Août 2018</span></div><div class="tl-title"><span data-l="en">BI, Data &amp; ERP Consultant</span><span data-l="fr">Consultant BI, Data &amp; ERP</span></div><div class="tl-company">Hyundai</div></li>
+        <li><div class="tl-date"><span data-l="en">Oct 2015 – Jun 2016</span><span data-l="fr">Oct. 2015 – Juin 2016</span></div><div class="tl-title"><span data-l="en">ERP Consultant</span><span data-l="fr">Consultant ERP</span></div><div class="tl-company">Renault</div></li>
+        <li class="edu"><div class="tl-date"><span data-l="en">Jun 2015</span><span data-l="fr">Juin 2015</span></div><div class="tl-title"><span data-l="en">Engineering Degree in Computer Science</span><span data-l="fr">Diplôme d’ingénieur en informatique</span></div><div class="tl-company">ESI</div></li>
+        <li><div class="tl-date"><span data-l="en">Nov 2014 – Jun 2015</span><span data-l="fr">Nov. 2014 – Juin 2015</span></div><div class="tl-title"><span data-l="en">Data Analyst Intern</span><span data-l="fr">Stagiaire Data Analyst</span></div><div class="tl-company">Sonelgaz</div></li>
       </ol>
       <div style="margin-top:24px;" data-reveal>
-        <p class="eyebrow">Languages</p>
-        <span class="tag">English - Professional working proficiency</span>
-        <span class="tag">French - Professional working proficiency</span>
+        <p class="eyebrow"><span data-l="en">Languages</span><span data-l="fr">Langues</span></p>
+        <span class="tag"><span data-l="en">English — Professional working proficiency</span><span data-l="fr">Anglais — Maîtrise professionnelle</span></span>
+        <span class="tag"><span data-l="en">French — Professional working proficiency</span><span data-l="fr">Français — Maîtrise professionnelle</span></span>
       </div>
     </div>
   </section>
@@ -648,12 +710,12 @@
     <div class="container">
       <div class="card contact-card" data-reveal>
         <p class="eyebrow">Contact</p>
-        <h2 class="section-title">Let’s build trusted, scalable analytics for better enterprise decisions.</h2>
-        <p class="lead" style="margin:12px auto;">Available for Tech Lead / Power BI &amp; Fabric leadership roles and analytics platform consulting.</p>
+        <h2 class="section-title"><span data-l="en">Let’s build governed, AI-ready analytics platforms.</span><span data-l="fr">Construisons des plateformes analytiques gouvernées et prêtes pour l’IA.</span></h2>
+        <p class="lead"><span data-l="en">Open to Tech Lead Data, Analytics &amp; AI leadership roles and Microsoft Fabric / Power BI platform consulting.</span><span data-l="fr">Ouvert aux postes de Tech Lead Data, Analytique &amp; IA et aux missions de conseil sur les plateformes Microsoft Fabric / Power BI.</span></p>
         <div class="contact-links">
           <a href="mailto:aa.bensoula@gmail.com" class="card card-hover contact-item">✉ aa.bensoula@gmail.com</a>
-          <a href="https://www.linkedin.com/in/aabensoula/" class="card card-hover contact-item">💼 LinkedIn</a>
-          <a href="https://maps.app.goo.gl/Sc9BeRhs9bUN2vtr9" class="card card-hover contact-item">📍 Location - Île-de-France</a>
+          <a href="https://www.linkedin.com/in/aabensoula/" target="_blank" rel="noopener" class="card card-hover contact-item">💼 LinkedIn</a>
+          <a href="https://maps.app.goo.gl/Sc9BeRhs9bUN2vtr9" target="_blank" rel="noopener" class="card card-hover contact-item">📍 Île-de-France, France</a>
         </div>
       </div>
     </div>
@@ -661,19 +723,55 @@
 </main>
 
 <footer>
-  <div class="container">© 2026 A.B · Tech Lead Data &amp; Analytics</div>
+  <div class="container">© 2026 A.B · <span data-l="en">Tech Lead Data – Analytics &amp; AI</span><span data-l="fr">Tech Lead Data – Analytique &amp; IA</span></div>
 </footer>
 
 <script>
-  // Theme toggle
-  const toggle = document.getElementById('theme-toggle');
-  toggle.addEventListener('click', () => {
-    document.documentElement.classList.toggle('dark');
+  const root = document.documentElement;
+  const TITLES = {
+    en: 'A.B · Tech Lead Data – Analytics & AI',
+    fr: 'A.B · Tech Lead Data – Analytique & IA'
+  };
+
+  // ---------- Stat number formatting (locale-aware) ----------
+  const counters = document.querySelectorAll('.stat-num[data-count]');
+  const formatStat = (value, suffix, lang) => {
+    const num = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US').format(value);
+    if (suffix === '%' && lang === 'fr') return num + ' %';
+    return num + suffix;
+  };
+  const renderFinal = () => counters.forEach(el => {
+    if (el.dataset.animating) return;
+    el.textContent = formatStat(+el.dataset.count, el.dataset.suffix || '', root.lang);
   });
 
-  // Scroll reveal animations
+  // ---------- Language toggle ----------
+  const applyLang = (lang) => {
+    root.lang = lang;
+    document.title = TITLES[lang];
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(null, '', url);
+    renderFinal();
+  };
+  document.getElementById('lang-toggle').addEventListener('click', () => {
+    applyLang(root.lang === 'fr' ? 'en' : 'fr');
+  });
+  document.title = TITLES[root.lang] || TITLES.en;
+  renderFinal();
+
+  // ---------- Theme toggle (persisted) ----------
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    const dark = root.classList.toggle('dark');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Scroll reveal ----------
   const revealEls = document.querySelectorAll('[data-reveal]');
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!reduceMotion && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -687,30 +785,59 @@
     revealEls.forEach(el => el.classList.add('is-visible'));
   }
 
-  // Animated stat counters
-  const counters = document.querySelectorAll('.stat-num[data-count]');
+  // ---------- Animated stat counters ----------
   const animateCount = (el) => {
     const target = parseFloat(el.dataset.count);
     const suffix = el.dataset.suffix || '';
     const duration = 1200;
     const start = performance.now();
+    el.dataset.animating = '1';
     const step = (now) => {
       const progress = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = Math.round(target * eased) + suffix;
+      el.textContent = formatStat(Math.round(target * eased), suffix, root.lang);
       if (progress < 1) requestAnimationFrame(step);
+      else delete el.dataset.animating;
     };
     requestAnimationFrame(step);
   };
-  const counterIO = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        animateCount(entry.target);
-        counterIO.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.4 });
-  counters.forEach(el => counterIO.observe(el));
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const counterIO = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          counterIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(el => counterIO.observe(el));
+  }
+
+  // ---------- Active nav link ----------
+  const navLinks = [...document.querySelectorAll('.nav-links a')];
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const navIO = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(s => navIO.observe(s));
+  }
+
+  // ---------- Scroll progress bar ----------
+  const bar = document.querySelector('.progress');
+  let ticking = false;
+  const updateBar = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(updateBar); ticking = true; }
+  }, { passive: true });
+  updateBar();
 </script>
 </body>
 </html>
